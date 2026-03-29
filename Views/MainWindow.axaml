@@ -1,0 +1,65 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:ImageOptimizerApp.ViewModels"
+        x:Class="ImageOptimizerApp.Views.MainWindow"
+        Title="Image Optimizer Pro" 
+        Icon="avares://ImageOptimizerApp/Assets/logo.png"
+        Width="500" Height="550"
+        Background="#121212" Foreground="White"
+        WindowStartupLocation="CenterScreen">
+
+    <Design.DataContext>
+        <vm:MainWindowViewModel/>
+    </Design.DataContext>
+
+    <Grid RowDefinitions="Auto, *, Auto" Margin="30">
+
+        <Grid Grid.Row="0" ColumnDefinitions="*, Auto">
+            <StackPanel Grid.Column="0" Spacing="5">
+                <TextBlock Text="IMAGE OPTIMIZER PRO" FontSize="22" FontWeight="ExtraBold" Foreground="#3498db"/>
+                <TextBlock Text="Fast. Offline. High Quality." FontSize="12" Foreground="Gray"/>
+            </StackPanel>
+            
+            <Button Grid.Column="1" 
+                    Content="ⓘ" 
+                    FontSize="18"
+                    Background="Transparent" 
+                    Foreground="Gray"
+                    Padding="10,0"
+                    VerticalAlignment="Top"
+                    Click="AboutButton_Click"
+                    ToolTip.Tip="About this app"/>
+        </Grid>
+
+        <StackPanel Grid.Row="1" VerticalAlignment="Center" Spacing="25">
+            <Button Name="SelectFolderButton" 
+                    Content="SELECT SOURCE FOLDER" 
+                    HorizontalAlignment="Stretch" 
+                    Padding="15" 
+                    Background="#2c3e50"
+                    HorizontalContentAlignment="Center"/>
+            
+            <StackPanel Spacing="10">
+                <DockPanel>
+                    <TextBlock Text="Compression Quality" FontWeight="SemiBold"/>
+                    <TextBlock Text="{Binding #QualitySlider.Value, StringFormat={}{0}%}" 
+                               HorizontalAlignment="Right" 
+                               Foreground="#3498db"/>
+                </DockPanel>
+                <Slider Name="QualitySlider" Minimum="1" Maximum="100" Value="80"/>
+            </StackPanel>
+        </StackPanel>
+
+        <StackPanel Grid.Row="2" Spacing="10">
+            <Button Name="StartButton" 
+                    Content="START BATCH OPTIMIZATION" 
+                    Background="#27ae60" 
+                    Height="55" 
+                    HorizontalAlignment="Stretch" 
+                    HorizontalContentAlignment="Center" 
+                    FontWeight="Bold"/>
+            <ProgressBar Name="WorkProgress" Height="10" Minimum="0" Maximum="100" Value="0" Background="#1a1a1a"/>
+            <TextBlock Name="StatusMessage" Text="" Foreground="#27ae60" FontSize="12" TextAlignment="Center"/>
+        </StackPanel>
+    </Grid>
+</Window>
